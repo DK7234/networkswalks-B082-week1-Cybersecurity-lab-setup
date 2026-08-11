@@ -320,7 +320,7 @@ This laboratory is intended strictly for education purposes only.
 
 # 👤 Author
 
-**[David Khoury]**
+**David Khoury**
 Cybersecurity Student
 
 ---
