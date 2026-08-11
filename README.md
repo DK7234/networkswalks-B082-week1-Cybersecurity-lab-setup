@@ -211,11 +211,11 @@ ping 8.8.8.8
 rtt min/avg/max/mdev = 10.805/16.466/33.765/8.695 ms
 ```
 
-![Successful ping to 8.8.8.8 with 0% packet loss](13-screenshot-ping-success.png)
+![Successful ping to 8.8.8.8 with 0% packet loss](12-screenshot-ping-success.png)
 
 Internet access was further verified by opening Firefox and loading Google.
 
-![Firefox loading google.com inside Kali](14-screenshot-firefox-google.png)
+![Firefox loading google.com inside Kali](13-screenshot-firefox-google.png)
 
 ---
 
@@ -228,9 +228,11 @@ Snapshot Name: My Fresh Kali Linux
 Description:   I have setup the IP Addresses and the Internet is working very well.
 ```
 
-![Taking a snapshot of the Kali VM](16-screenshot-take-snapshot.png)
+![Taking a snapshot of the Kali VM](14-screenshot-take-snapshot.png)
 
-![Snapshot successfully created](17-screenshot-snapshot-complete.png)
+![Snapshot name and description entered](15-screenshot-snapshot-description.png)
+
+![Snapshot successfully created](16-screenshot-snapshot-complete.png)
 
 If a future exercise changes or damages the VM configuration, the machine can be restored to this baseline.
 
@@ -273,6 +275,16 @@ sudo ifconfig eth0 up
 Connectivity was confirmed afterward with `ping 8.8.8.8`.
 
 > **Important:** Network interface and connection names may differ between systems. Always confirm your actual interface name (e.g. with `ip a` or `ifconfig`) before running similar commands.
+
+---
+
+## Problem 2. Custom NAT Network Subnet (10.0.0.0/24) Didn't Work
+
+The original plan was to create the NAT Network on a custom subnet, `10.0.0.0/24`, with Kali set to `10.0.0.2` and gateway `10.0.0.1`. After applying this configuration, Kali lost connectivity — it could not reach the gateway or the internet.
+
+**Fix:** Instead of forcing a custom subnet, the NAT Network was left on VirtualBox's default subnet, `10.0.2.0/24`. Kali's IPv4 address and gateway were set to match that same range (`10.0.2.2` with gateway `10.0.2.1`), which resolved the issue and connectivity worked immediately.
+
+> **Takeaway:** When creating a NAT Network in VirtualBox, it's often simpler and more reliable to keep the default auto-assigned subnet rather than manually overriding it, unless there's a specific reason to use a custom range.
 
 ---
 
