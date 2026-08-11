@@ -181,7 +181,7 @@ ifconfig
 
 ```text
 eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
-      inet 10.0.2.2  netmask 255.255.255.0  broadcast 10.0.2.255
+      inet 10.0.0.3  netmask 255.255.255.0  broadcast 10.0.0.255
       ether 08:00:27:5a:87:bc  txqueuelen 1000  (Ethernet)
 ```
 
