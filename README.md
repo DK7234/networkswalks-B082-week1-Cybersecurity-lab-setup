@@ -4,7 +4,6 @@
 
 **Building an isolated virtual lab for penetration testing and ethical hacking practice**
 </div>
-
 ---
 
 ## 📌 Project Overview
@@ -62,7 +61,7 @@ Additional target machines can be added to the same virtual network in future pr
 
 | 🧩 Component       | ⚙️ Configuration        |
 | ------------------ | ------------------------ |
-| 🖥️ Host OS         | Windows 11               |
+| 🖥️ Host OS         | Windows 11           |
 | 🧰 Hypervisor      | VirtualBox 7.2.14        |
 | 🐉 Security OS     | Kali Linux 2026.2        |
 | 🧠 Kali RAM        | 2048 MB                  |
@@ -70,7 +69,7 @@ Additional target machines can be added to the same virtual network in future pr
 | 💾 Kali Disk       | 80.09 GB (SATA)          |
 | 🌐 Virtual Network | NAT Network               |
 | 📡 Network Address | 10.0.2.0/24               |
-| 🐧 Kali IP Address | 10.0.2.2/24 (DHCP-assigned) |
+| 🐧 Kali IP Address | 10.0.2.2/24 (Manual/Static)  |
 | 🚪 Default Gateway | 10.0.2.1                 |
 | 🌍 DNS Server      | 8.8.8.8                  |
 
@@ -181,7 +180,7 @@ ifconfig
 
 ```text
 eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
-      inet 10.0.0.3  netmask 255.255.255.0  broadcast 10.0.0.255
+      inet 10.0.2.2  netmask 255.255.255.0  broadcast 10.0.2.255
       ether 08:00:27:5a:87:bc  txqueuelen 1000  (Ethernet)
 ```
 
@@ -249,7 +248,7 @@ If a future exercise changes or damages the VM configuration, the machine can be
 
 ```text
 IP Address:
-10.0.0.3/24
+10.0.2.2/24
 
 DNS/Internet:
 0% packet loss to 8.8.8.8
